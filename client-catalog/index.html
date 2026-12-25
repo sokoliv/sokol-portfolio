@@ -22,7 +22,7 @@
 const $=x=>document.querySelector(x), $$=x=>[...document.querySelectorAll(x)], fmt=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
 let group='all', selected=new Map(), timer;
 const serviceCards=$$('.service');
-for(const i of [0,8,14]){const source=$('[data-cover="'+i+'"]');const img=document.createElement('img');img.src=source.src;img.alt=source.alt;$('#heroArt').append(img)}
+for(const [i,alt] of [["01","Лендинг"],["09","Мини-CRM"],["15","Автоматизация n8n"]]){const img=document.createElement("img");img.src="images/header/"+i+".webp";img.alt=alt;$("#heroArt").append(img)}
 function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),2300)}
 function filter(){const q=$('#search').value.trim().toLowerCase();let count=0;serviceCards.forEach(card=>{const visible=(group==='all'||card.dataset.group===group)&&card.dataset.search.includes(q);card.classList.toggle('hidden',!visible);if(visible)count++});$('#resultCount').textContent=count+' из 20';$('#emptySearch').classList.toggle('hidden',count!==0)}
 $$('.tab').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;$$('.tab').forEach(t=>{let active=t===b;t.classList.toggle('active',active);t.setAttribute('aria-pressed',active)});filter()}));$('#search').addEventListener('input',filter);
